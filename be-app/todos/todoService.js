@@ -49,7 +49,7 @@ async function updateOne({ id, userId }, newTodo) {
           isHighPriority: newTodo.isHighPriority,
         },
       },
-      { returnNewDocument: true }
+      { returnDocument: "after" },
     );
 
     return updateResult;

@@ -19,6 +19,8 @@ export default function LoginForm({ styles }) {
   const themeClassName = isDarkTheme ? styles["dark-theme"] : "";
 
   const login = async () => {
+    setIsLoading(true);
+
     try {
       const result = await Api().post("/users/login", loginCredentials);
       const userData = {
@@ -29,14 +31,14 @@ export default function LoginForm({ styles }) {
 
       localStorage.setItem("userData", JSON.stringify(userData));
       setUser(userData.jwt);
-      setIsLoading(false);
       setLoginCredentials({ email: "", password: "" });
       setLoginError("");
     } catch (error) {
       let message = handleErrorMessage(error);
 
-      setIsLoading(false);
       setLoginError(message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -47,7 +49,6 @@ export default function LoginForm({ styles }) {
       noValidate={true}
       onSubmit={(e) => {
         e.preventDefault(e);
-        setIsLoading(true);
         handleAuthFormSubmit(loginCredentials, setLoginError, login);
       }}
     >
