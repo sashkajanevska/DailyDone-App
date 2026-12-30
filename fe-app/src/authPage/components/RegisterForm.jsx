@@ -20,6 +20,8 @@ export default function RegisterForm({ styles }) {
   const themeClassName = isDarkTheme ? styles["dark-theme"] : "";
 
   const register = async () => {
+    setIsLoading(true);
+
     try {
       const result = await Api().post("/users/register", registerCredentials);
       const userData = {
@@ -30,14 +32,14 @@ export default function RegisterForm({ styles }) {
 
       localStorage.setItem("userData", JSON.stringify(userData));
       setUser(userData.jwt);
-      setIsLoading(false);
       setRegisterCredentials({ username: "", email: "", password: "" });
       setRegisterError("");
     } catch (error) {
       let message = handleErrorMessage(error);
 
-      setIsLoading(false);
       setRegisterError(message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -48,7 +50,6 @@ export default function RegisterForm({ styles }) {
       noValidate={true}
       onSubmit={(e) => {
         e.preventDefault();
-        setIsLoading(true);
         handleAuthFormSubmit(registerCredentials, setRegisterError, register);
       }}
     >
